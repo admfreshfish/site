@@ -1236,15 +1236,45 @@ São Paulo, Brasil
         await checkOrShowOnboarding(user);
       });
 
+      // ── Prepare photo like the app does (max 4096 px, JPEG 85%) ───
+      // Raw gallery files are often > 5 MB or HEIC/PNG. The AI content check
+      // (Rekognition) only accepts JPEG/PNG up to 5 MB, so sending the original
+      // left photos stuck on "Verificando foto" in the app.
+      const WEB_UPLOAD_MAX_PX = 4096;
+      const WEB_UPLOAD_JPEG_QUALITY = 0.85;
+
+      async function prepareImageForUpload(file) {
+        try {
+          const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+          const scale = Math.min(1, WEB_UPLOAD_MAX_PX / Math.max(bitmap.width, bitmap.height));
+          const w = Math.max(1, Math.round(bitmap.width * scale));
+          const h = Math.max(1, Math.round(bitmap.height * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fff';  // flatten transparent PNGs
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(bitmap, 0, 0, w, h);
+          bitmap.close?.();
+          const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', WEB_UPLOAD_JPEG_QUALITY));
+          if (blob) return { blob, ext: '.jpg', contentType: 'image/jpeg' };
+        } catch (e) {
+          console.warn('prepareImageForUpload: sending original file', e);
+        }
+        // Browser could not decode it (e.g. HEIC on Chrome): send as-is.
+        const ext = file.name.includes('.')
+          ? file.name.substring(file.name.lastIndexOf('.')).toLowerCase()
+          : '.jpg';
+        return { blob: file, ext, contentType: file.type || 'image/jpeg' };
+      }
+
       // ── Single photo upload ───────────────────────────────────────
       async function uploadSinglePhoto(file, uid, modEnabled, isTrusted) {
+        const prepared  = await prepareImageForUpload(file);
         const photosCol = collection(db, 'events', eventId, 'photos');
         const photoRef  = doc(photosCol);
         const photoId   = photoRef.id;
-        const ext       = file.name.includes('.')
-          ? file.name.substring(file.name.lastIndexOf('.'))
-          : '.jpg';
-        const path = `events/${eventId}/photos/${photoId}${ext}`;
+        const path = `events/${eventId}/photos/${photoId}${prepared.ext}`;
         const sRef = storageRef(storage, path);
 
         const status = modEnabled && !isTrusted ? 'pending' : 'approved';
@@ -1261,7 +1291,7 @@ São Paulo, Brasil
 
         // Upload to Storage with progress
         await new Promise((resolve, reject) => {
-          const task = uploadBytesResumable(sRef, file);
+          const task = uploadBytesResumable(sRef, prepared.blob, { contentType: prepared.contentType });
           task.on('state_changed',
             snap => setProgress(snap.bytesTransferred / snap.totalBytes * 100),
             reject,

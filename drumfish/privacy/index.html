@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Drumfish · Fresh Fish Digital</title>
+<meta name="description" content="How Drumfish, the live looper for macOS from Fresh Fish Digital, handles your data.">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0B0B0B; --panel: #151515; --line: #262626; --text: #F2F2F2; --muted: #9A9A9A; --dim: #6A6A6A; --lime: #DBF96B; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+
+/* NAV */
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 60px; position: sticky; top: 0; z-index: 100; background: rgba(11,11,11,0.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.brand-logo { height: 40px; width: auto; filter: brightness(0) invert(1); opacity: 0.9; display: block; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { font-size: 12px; letter-spacing: 1.5px; color: var(--muted); text-decoration: none; text-transform: uppercase; }
+.nav-links a:hover { color: var(--text); }
+.btn { display: inline-flex; align-items: center; background: var(--lime); color: #0B0B0B; padding: 9px 18px; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; border-radius: 32px; text-decoration: none; }
+
+/* HERO */
+.hero { padding: 72px 60px 48px; border-bottom: 1px solid var(--line); }
+.hero-label { font-size: 11px; letter-spacing: 4px; color: var(--lime); text-transform: uppercase; margin-bottom: 16px; }
+.hero-title { font-size: 48px; font-weight: 200; letter-spacing: -1px; margin-bottom: 16px; }
+.hero-meta { font-size: 13px; color: var(--dim); letter-spacing: 1px; }
+
+/* LAYOUT */
+.layout { display: flex; gap: 60px; padding: 60px 60px 80px; max-width: 1100px; }
+.sidebar { width: 220px; flex-shrink: 0; }
+.sidebar-sticky { position: sticky; top: 90px; }
+.sidebar-title { font-size: 10px; letter-spacing: 3px; color: var(--dim); text-transform: uppercase; margin-bottom: 20px; }
+.sidebar-nav { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.sidebar-nav a { font-size: 13px; font-weight: 300; color: var(--muted); text-decoration: none; padding: 6px 0 6px 12px; border-left: 2px solid transparent; display: block; line-height: 1.4; }
+.sidebar-nav a:hover { color: var(--text); border-left-color: var(--lime); }
+
+.content { flex: 1; min-width: 0; }
+.intro { font-size: 16px; font-weight: 300; color: #C4C4C4; line-height: 1.9; margin-bottom: 40px; }
+.section { margin-bottom: 56px; scroll-margin-top: 90px; }
+.section h2 { font-size: 22px; font-weight: 400; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.section h3 { font-size: 16px; font-weight: 500; margin: 24px 0 10px; }
+.section p { font-size: 15px; font-weight: 300; color: #BDBDBD; line-height: 1.9; margin-bottom: 14px; }
+.section ul { margin: 8px 0 16px; list-style: none; }
+.section ul li { font-size: 15px; font-weight: 300; color: #BDBDBD; line-height: 1.9; padding: 4px 0 4px 20px; position: relative; }
+.section ul li::before { content: '—'; position: absolute; left: 0; color: var(--lime); }
+.section strong { color: var(--text); font-weight: 500; }
+.section a { color: var(--lime); }
+code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em; color: var(--text); }
+
+.highlight { background: var(--panel); border-left: 3px solid var(--lime); padding: 20px 24px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+.highlight p { margin-bottom: 0; font-size: 15px; color: #DADADA; }
+
+.contact-box { background: var(--panel); border: 1px solid var(--line); padding: 32px; border-radius: 8px; margin-top: 24px; }
+.contact-box p { color: var(--muted); margin-bottom: 6px; font-size: 14px; }
+.contact-box a { color: var(--text); text-decoration: none; border-bottom: 1px solid #555; }
+.contact-box .contact-title { color: var(--text); font-size: 16px; font-weight: 400; margin-bottom: 16px; }
+
+.footer { border-top: 1px solid var(--line); padding: 28px 60px; display: flex; justify-content: space-between; align-items: center; }
+.footer-copy { font-size: 12px; color: var(--dim); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { font-size: 12px; color: var(--dim); text-decoration: none; }
+.footer-links a:hover { color: var(--text); }
+
+@media (max-width: 768px) {
+  .nav { padding: 14px 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 48px 24px 32px; }
+  .hero-title { font-size: 32px; }
+  .layout { flex-direction: column; padding: 32px 24px 60px; gap: 0; }
+  .sidebar { width: 100%; margin-bottom: 40px; }
+  .sidebar-sticky { position: static; }
+  .sidebar-nav { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .sidebar-nav a { border-left: none; padding: 0 0 4px; border-bottom: 1.5px solid transparent; font-size: 12px; }
+  .footer { flex-direction: column; gap: 16px; text-align: center; padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/" aria-label="Fresh Fish Digital — home"><img class="brand-logo" src="/ffd_logo_transparent_200X40.png" alt="Fresh Fish Digital"></a>
+  <ul class="nav-links">
+    <li><a href="/drumfish/">Drumfish</a></li>
+    <li><a href="/drumfish/#guide">How it works</a></li>
+    <li><a href="/drumfish/#requirements">Requirements</a></li>
+  </ul>
+  <a class="btn" href="/drumfish/#get">Get Drumfish</a>
+</nav>
+
+<div class="hero">
+  <p class="hero-label">Drumfish · Legal</p>
+  <h1 class="hero-title">Privacy Policy</h1>
+  <p class="hero-meta">Last updated: December 2026 &nbsp;·&nbsp; Fresh Fish Digital</p>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-sticky">
+      <p class="sidebar-title">On this page</p>
+      <ul class="sidebar-nav">
+        <li><a href="#controller">1. Who we are</a></li>
+        <li><a href="#summary">2. The short version</a></li>
+        <li><a href="#on-device">3. Data kept on your Mac</a></li>
+        <li><a href="#not-collected">4. What we don't collect</a></li>
+        <li><a href="#permissions">5. macOS permissions</a></li>
+        <li><a href="#third-party">6. Third-party software</a></li>
+        <li><a href="#contacting-us">7. When you contact us</a></li>
+        <li><a href="#security">8. Security and retention</a></li>
+        <li><a href="#rights">9. Your rights</a></li>
+        <li><a href="#children">10. Children</a></li>
+        <li><a href="#changes">11. Changes</a></li>
+        <li><a href="#contact">12. Contact</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="content">
+    <p class="intro">Fresh Fish Digital respects your privacy. This Policy explains how <strong style="color:var(--text);font-weight:500">Drumfish</strong>, our live looper for macOS, handles information. It is written to meet Brazil's General Data Protection Law (<strong style="color:var(--text);font-weight:500">LGPD — Law No. 13,709/2018</strong>) and, where they apply, the EU General Data Protection Regulation (GDPR) and other privacy laws.</p>
+
+    <div class="section" id="controller">
+      <h2>1. Who we are</h2>
+      <p>The developer of Drumfish, and the controller of any personal data described in this Policy, is:</p>
+      <ul>
+        <li><strong>Fresh Fish Digital</strong></li>
+        <li>Email: adm@freshfishdigital.com</li>
+        <li>Website: www.freshfishdigital.com</li>
+        <li>São Paulo, Brazil</li>
+      </ul>
+    </div>
+
+    <div class="section" id="summary">
+      <h2>2. The short version</h2>
+      <div class="highlight">
+        <p>Drumfish runs entirely on your Mac. There is no account and no sign-in. Your music, recordings, and settings stay on your computer. Drumfish does not send your recordings, your sets, or information about how you use the app to Fresh Fish Digital or to anyone else.</p>
+      </div>
+    </div>
+
+    <div class="section" id="on-device">
+      <h2>3. Data kept on your Mac</h2>
+      <p>To work, Drumfish creates and stores the following information <strong>locally on your Mac</strong>. None of it is sent to us.</p>
+      <h3>3.1 Your sets and recordings</h3>
+      <ul>
+        <li>Set files (<code>.drumfish</code>), with your tracks, loops, scenes, song order, effects, and sound choices, saved where you choose;</li>
+        <li>MIDI loops and audio clips you record inside a set;</li>
+        <li>Performance recordings (WAV or MP3) and song exports (WAV) you save, in the location you pick.</li>
+      </ul>
+      <h3>3.2 App preferences</h3>
+      <ul>
+        <li>Your chosen audio output, audio input, MIDI input, MIDI outputs, and control surface;</li>
+        <li>Master volume, pad maps, and saved pad profiles;</li>
+        <li>The list of recently opened sets.</li>
+      </ul>
+      <p>These preferences are stored in the standard macOS preferences for the app. You can remove everything Drumfish stores by deleting your set and audio files and uninstalling the app.</p>
+    </div>
+
+    <div class="section" id="not-collected">
+      <h2>4. What we don't collect</h2>
+      <p>Drumfish does not:</p>
+      <ul>
+        <li>Require an account, an email address, or any other personal details;</li>
+        <li>Upload your recordings, sets, or audio input to any server;</li>
+        <li>Include analytics, advertising, or tracking tools;</li>
+        <li>Collect your location, contacts, or browsing activity;</li>
+        <li>Sell or share personal data with advertisers or data brokers.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="permissions">
+      <h2>5. macOS permissions</h2>
+      <p>macOS asks for your permission before Drumfish can use some features. You can change these at any time in <strong>System Settings → Privacy &amp; Security</strong>.</p>
+      <ul>
+        <li><strong>Microphone / audio input.</strong> Requested the first time you record an audio clip. Audio is captured only while a track is recording, from the input you choose, and is kept in your set on your Mac. If you say no, MIDI tracks keep working, but audio clips cannot be recorded.</li>
+        <li><strong>MIDI and automation.</strong> Drumfish uses CoreMIDI to talk to your keyboard, controller, control surface, Analog Lab, and the IAC bus, and may ask macOS for permission to send events to other music apps on your Mac, such as a DAW you choose for a track. This only carries musical control data between apps on your computer.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="third-party">
+      <h2>6. Third-party software and hardware</h2>
+      <p>Drumfish can host Audio Unit instruments (such as Arturia Analog Lab), send MIDI to other apps (such as a DAW), and connect to MIDI controllers and control surfaces (such as the Arturia Lab 3). Those products are made by other companies and have their own privacy policies. Fresh Fish Digital does not control how they handle data, so please check their policies.</p>
+      <p>If you get Drumfish through a store such as the Mac App Store, that store processes your purchase and download under its own privacy policy. Fresh Fish Digital may receive aggregated, anonymous sales reports from it, but not your payment details.</p>
+    </div>
+
+    <div class="section" id="contacting-us">
+      <h2>7. When you contact us</h2>
+      <p>If you email us, for example to get Drumfish, ask for support, or report a problem, we receive your email address, your name if you include it, and whatever you choose to write or attach. We use this only to reply to you and to help with your request, based on our legitimate interest in providing support or on steps you ask us to take before a contract. We don't add you to marketing lists without your consent.</p>
+      <p>We keep support emails for as long as needed to help you, and for up to 2 years afterwards, unless the law requires otherwise or you ask us to delete them sooner.</p>
+    </div>
+
+    <div class="section" id="security">
+      <h2>8. Security and retention</h2>
+      <p>Because your sets, recordings, and settings never leave your Mac, they are protected by your computer's own security, such as your login password and FileVault. They are kept for as long as you keep the files, and you can delete them at any time.</p>
+      <p>Emails you send us are stored with a reputable email provider, with access limited to the Fresh Fish Digital team.</p>
+    </div>
+
+    <div class="section" id="rights">
+      <h2>9. Your rights</h2>
+      <p>Under the LGPD, and the GDPR or other laws where they apply, you have the right to:</p>
+      <ul>
+        <li>Confirm whether we process your personal data, and access it;</li>
+        <li>Correct incomplete, inaccurate, or outdated data;</li>
+        <li>Ask for deletion, anonymization, or blocking of unnecessary data;</li>
+        <li>Ask for data portability;</li>
+        <li>Get information about who we share data with;</li>
+        <li>Withdraw consent at any time, where processing is based on consent;</li>
+        <li>Object to processing, and lodge a complaint with a data protection authority.</li>
+      </ul>
+      <p>In practice, the only personal data we may hold about you is what you send us by email. To use any of these rights, write to <a href="mailto:adm@freshfishdigital.com">adm@freshfishdigital.com</a>. We will reply within 15 days.</p>
+    </div>
+
+    <div class="section" id="children">
+      <h2>10. Children</h2>
+      <p>Drumfish is a general-audience music app and does not collect personal data from anyone, including children. We do not knowingly receive personal data from children under 13 (or the minimum age in your country) by email. If you think a child has sent us personal data, contact us and we will delete it.</p>
+    </div>
+
+    <div class="section" id="changes">
+      <h2>11. Changes to this Policy</h2>
+      <p>We may update this Policy when Drumfish changes, for example if a future version adds a feature that works online. When we make a meaningful change, we will update the date at the top of this page and, where appropriate, tell you in the app or on this website before the change takes effect.</p>
+    </div>
+
+    <div class="section" id="contact">
+      <h2>12. Contact</h2>
+      <p>For any question about this Policy or about your data, contact us:</p>
+      <div class="contact-box">
+        <p class="contact-title">Fresh Fish Digital — Data Protection Officer</p>
+        <p>Email: <a href="mailto:adm@freshfishdigital.com">adm@freshfishdigital.com</a></p>
+        <p>Website: <a href="https://www.freshfishdigital.com">www.freshfishdigital.com</a></p>
+        <p>São Paulo, Brazil</p>
+      </div>
+      <p style="margin-top: 20px;">You can also file a complaint with Brazil's National Data Protection Authority (<strong>ANPD</strong>): <a href="https://www.gov.br/anpd" target="_blank" rel="noopener">www.gov.br/anpd</a>, or with the data protection authority where you live.</p>
+    </div>
+  </main>
+</div>
+
+<footer class="footer">
+  <span class="footer-copy">© 2026 Fresh Fish Digital</span>
+  <div class="footer-links">
+    <a href="/drumfish/">Drumfish</a>
+    <a href="/drumfish/privacy/">Privacy</a>
+    <a href="mailto:adm@freshfishdigital.com">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>

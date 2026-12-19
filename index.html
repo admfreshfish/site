@@ -151,6 +151,18 @@ body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: 
   .steps { grid-template-columns: 1fr; }
   .phone { width: 180px; height: 360px; }
 }
+/* DRUMFISH */
+.drumfish { background: #0B0B0B; color: white; padding: 72px 60px; display: flex; gap: 60px; align-items: center; }
+.drumfish-text { flex: 1; max-width: 480px; }
+.drumfish .dark-label { color: #DBF96B; }
+.drumfish .dark-title em { font-style: normal; color: #DBF96B; }
+.drumfish .dark-text { margin: 18px 0 32px; }
+.drumfish-btn { display: inline-block; background: #DBF96B; color: #0B0B0B; padding: 14px 28px; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; border-radius: 32px; text-decoration: none; }
+.drumfish-shot { flex: 1.3; }
+.drumfish-shot img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid #2A2A2A; }
+@media (max-width: 768px) {
+  .drumfish { flex-direction: column; padding: 48px 24px; gap: 32px; text-align: center; }
+}
 </style>
 </head>
 <body>
@@ -164,6 +176,7 @@ body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: 
     <li><a href="#story" data-i18n="nav.story"></a></li>
     <li><a href="#about" data-i18n="nav.about"></a></li>
     <li><a href="#partners" data-i18n="nav.partners"></a></li>
+    <li><a href="/drumfish/">Drumfish</a></li>
     <li><a href="#contact" data-i18n="nav.contact"></a></li>
   </ul>
   <a href="https://opah.freshfishdigital.com" target="_blank" style="font-size:12px;letter-spacing:1.5px;color:#888;text-decoration:none;text-transform:uppercase;border-bottom:0.5px solid #ccc;padding-bottom:2px;" data-i18n="nav.panel"></a>
@@ -183,6 +196,7 @@ body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: 
   <a href="#story" onclick="toggleMenu()" data-i18n="nav.story"></a>
   <a href="#about" onclick="toggleMenu()" data-i18n="nav.about"></a>
   <a href="#partners" onclick="toggleMenu()" data-i18n="nav.partners"></a>
+  <a href="/drumfish/">Drumfish</a>
   <a href="#contact" onclick="toggleMenu()" data-i18n="nav.contact"></a>
   <a href="https://opah.freshfishdigital.com" target="_blank" onclick="toggleMenu()" data-i18n="nav.panel"></a>
   <div class="mobile-lang">
@@ -337,6 +351,17 @@ body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: 
       <circle cx="149" cy="64" r="4" fill="white" opacity="0.70"/>
     </svg>
   </div>
+</section>
+
+<!-- DRUMFISH -->
+<section class="drumfish" id="drumfish">
+  <div class="drumfish-text">
+    <p class="dark-label" data-i18n="drumfish.label"></p>
+    <h2 class="dark-title" data-i18n-html="drumfish.title"></h2>
+    <p class="dark-text" data-i18n="drumfish.desc"></p>
+    <a class="drumfish-btn" href="/drumfish/" data-i18n="drumfish.cta"></a>
+  </div>
+  <a class="drumfish-shot" href="/drumfish/"><img src="drumfish/drumfish_og.jpg" alt="Drumfish"></a>
 </section>
 
 <!-- PARTNERS -->
@@ -528,6 +553,10 @@ const i18n = {
     "story.text": "Depois do casamento, as fotos foram parar em grupos de WhatsApp, Google Drive e AirDrop. Um caos. O Opah nasceu para resolver isso — um lugar privado onde todos no evento compartilham o que capturaram.",
     "about.p1": "Somos uma equipe pequena com uma grande crença: o melhor software é invisível. Ele simplesmente funciona, sai do caminho e deixa a vida acontecer.",
     "about.p2": "A Fresh Fish Digital cria produtos com nomes de peixes. Cada um resolve um problema real, de forma simples e bonita. O Opah é o primeiro.",
+    "drumfish.label": "Novo produto",
+    "drumfish.title": "Drumfish: um live looper que você <em>toca</em>.",
+    "drumfish.desc": "Para macOS e o Arturia MiniLab 3. Oito faixas, cenas e uma música numa tela só. Abra, grave, e o loop já está no tempo.",
+    "drumfish.cta": "Conhecer o Drumfish",
     "dl.label": "Download",
     "dl.title": "Pronto para capturar<br>cada ângulo?",
     "dl.sub": "Disponível no iOS e Android. Grátis para baixar.",
@@ -614,6 +643,10 @@ const i18n = {
     "story.text": "After the wedding, photos ended up scattered across WhatsApp groups, Google Drive and AirDrop. It was chaos. Opah was born to fix that — a single private place for everyone at an event to share what they captured.",
     "about.p1": "We're a small team with a big belief: the best software is invisible. It just works, gets out of the way, and lets real life happen.",
     "about.p2": "Fresh Fish Digital builds products named after fish. Each one solves a real problem, simply and beautifully. Opah is our first.",
+    "drumfish.label": "New product",
+    "drumfish.title": "Drumfish: a live looper you can <em>play</em>.",
+    "drumfish.desc": "For macOS and the Arturia MiniLab 3. Eight tracks, scenes, and a song, on one screen. Open it, hit record, and the loop is already in time.",
+    "drumfish.cta": "Discover Drumfish",
     "dl.label": "Download",
     "dl.title": "Ready to capture<br>every angle?",
     "dl.sub": "Available on iOS and Android. Free to download.",
@@ -700,6 +733,10 @@ const i18n = {
     "story.text": "Después de la boda, las fotos terminaron dispersas en grupos de WhatsApp, Google Drive y AirDrop. Un caos. Opah nació para resolver eso — un lugar privado donde todos en el evento comparten lo que capturaron.",
     "about.p1": "Somos un equipo pequeño con una gran convicción: el mejor software es invisible. Simplemente funciona, se hace a un lado y deja que la vida suceda.",
     "about.p2": "Fresh Fish Digital crea productos con nombres de peces. Cada uno resuelve un problema real, de forma simple y hermosa. Opah es el primero.",
+    "drumfish.label": "Nuevo producto",
+    "drumfish.title": "Drumfish: un live looper que se <em>toca</em>.",
+    "drumfish.desc": "Para macOS y el Arturia MiniLab 3. Ocho pistas, escenas y una canción en una sola pantalla. Ábrelo, graba, y el loop ya está a tempo.",
+    "drumfish.cta": "Conocer Drumfish",
     "dl.label": "Descargar",
     "dl.title": "¿Listo para capturar<br>cada ángulo?",
     "dl.sub": "Disponible en iOS y Android. Gratis para descargar.",

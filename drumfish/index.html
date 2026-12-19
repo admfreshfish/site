@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drumfish — a live looper for the Arturia MiniLab 3 · Fresh Fish Digital</title>
+<meta name="description" content="Drumfish is a live looper for macOS. Eight tracks, scenes, and a song, on one screen. Built for the Arturia MiniLab 3 and the instruments already on your Mac.">
+<meta property="og:title" content="Drumfish — a live looper you can play">
+<meta property="og:description" content="Eight tracks, scenes, and a song, on one screen. Built for the Arturia MiniLab 3 and the instruments already on your Mac.">
+<meta property="og:image" content="https://www.freshfishdigital.com/drumfish/drumfish_og.jpg">
+<meta property="og:url" content="https://www.freshfishdigital.com/drumfish/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0B0B0B; --panel: #151515; --line: #262626;
+  --text: #F2F2F2; --muted: #9A9A9A; --dim: #6A6A6A;
+  --lime: #DBF96B;
+  --t1: #F0453A; --t2: #F59A2F; --t3: #F2D23A; --t4: #5FD35A;
+  --t5: #3FD1B8; --t6: #3E6CF0; --t7: #9A55F0; --t8: #F04F9A;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+code, kbd { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em; }
+kbd { background: #1F1F1F; border: 1px solid #333; border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; color: var(--text); white-space: nowrap; }
+
+/* NAV */
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 60px; position: sticky; top: 0; z-index: 100; background: rgba(11,11,11,0.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.brand-logo { height: 40px; width: auto; filter: brightness(0) invert(1); opacity: 0.9; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { font-size: 12px; letter-spacing: 1.5px; color: var(--muted); text-decoration: none; text-transform: uppercase; }
+.nav-links a:hover { color: var(--text); }
+.btn { display: inline-flex; align-items: center; gap: 10px; background: var(--lime); color: #0B0B0B; border: none; padding: 12px 24px; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; border-radius: 32px; text-decoration: none; cursor: pointer; }
+.btn:hover { filter: brightness(1.06); }
+.btn-sm { padding: 9px 18px; font-size: 11px; }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid #3A3A3A; }
+
+/* HERO */
+.hero { padding: 96px 60px 40px; text-align: center; }
+.wordmark { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+.wave { display: flex; align-items: center; gap: 3px; height: 40px; }
+.wave span { width: 4px; background: var(--lime); border-radius: 2px; }
+.wordmark-text { font-size: 44px; font-weight: 300; letter-spacing: -0.5px; }
+.wordmark-text b { font-weight: 600; color: var(--lime); }
+.eyebrow { font-size: 12px; letter-spacing: 4px; color: var(--lime); text-transform: uppercase; margin-bottom: 20px; }
+.hero h1 { font-size: 60px; font-weight: 200; line-height: 1.08; letter-spacing: -1.5px; max-width: 900px; margin: 0 auto 26px; }
+.hero h1 em { font-style: normal; color: var(--lime); }
+.hero .lead { font-size: 19px; font-weight: 300; color: #C8C8C8; max-width: 720px; margin: 0 auto 16px; line-height: 1.8; }
+.hero .lead2 { font-size: 17px; font-weight: 300; color: var(--muted); max-width: 720px; margin: 0 auto 40px; line-height: 1.8; }
+.hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.platform { font-size: 12px; color: var(--dim); letter-spacing: 1px; margin-top: 18px; }
+
+.shot { padding: 40px 60px 90px; }
+.shot figure { max-width: 1240px; margin: 0 auto; }
+.shot img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid #2A2A2A; box-shadow: 0 40px 120px rgba(219,249,107,0.08), 0 20px 60px rgba(0,0,0,0.6); }
+.shot figcaption { text-align: center; font-size: 13px; color: var(--dim); margin-top: 16px; }
+
+/* TRACK STRIPE */
+.stripe { display: flex; height: 4px; }
+.stripe span { flex: 1; }
+
+/* SECTIONS */
+.section { padding: 88px 60px; max-width: 1240px; margin: 0 auto; }
+.sec-label { font-size: 11px; letter-spacing: 4px; color: var(--lime); text-transform: uppercase; margin-bottom: 14px; }
+.sec-title { font-size: 40px; font-weight: 200; line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 18px; max-width: 760px; }
+.sec-desc { font-size: 17px; font-weight: 300; color: #BDBDBD; line-height: 1.85; max-width: 720px; margin-bottom: 14px; }
+.sec-desc + .grid, .sec-desc + .list, .sec-desc + .cols { margin-top: 36px; }
+.band { background: #111; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 28px 24px; position: relative; overflow: hidden; }
+.card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--c, var(--lime)); }
+.card h3 { font-size: 17px; font-weight: 500; margin-bottom: 10px; }
+.card p { font-size: 15px; font-weight: 300; color: #B0B0B0; line-height: 1.75; }
+
+.list { list-style: none; display: grid; gap: 12px; max-width: 860px; }
+.list li { position: relative; padding: 16px 20px 16px 46px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; font-size: 15.5px; font-weight: 300; color: #D0D0D0; line-height: 1.7; }
+.list li::before { content: ""; position: absolute; left: 20px; top: 24px; width: 10px; height: 10px; border-radius: 3px; background: var(--c, var(--lime)); }
+.list li b { font-weight: 500; color: var(--text); }
+.list.cols2 { grid-template-columns: 1fr 1fr; max-width: none; }
+
+.note { margin-top: 28px; font-size: 15.5px; font-weight: 300; color: var(--muted); max-width: 760px; line-height: 1.8; border-left: 2px solid var(--lime); padding-left: 18px; }
+
+/* PADS */
+.pads { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; max-width: 640px; margin: 8px 0 36px; }
+.pads span { aspect-ratio: 1; border-radius: 10px; background: var(--c); box-shadow: 0 0 22px color-mix(in srgb, var(--c) 45%, transparent); display: flex; align-items: flex-end; justify-content: flex-start; padding: 7px 9px; font-size: 13px; font-weight: 600; color: rgba(0,0,0,0.55); }
+
+/* TWO COLUMN DOC */
+.doc { display: grid; grid-template-columns: 240px 1fr; gap: 60px; max-width: 1240px; margin: 0 auto; padding: 88px 60px; }
+.toc { position: sticky; top: 96px; align-self: start; }
+.toc p { font-size: 11px; letter-spacing: 4px; color: var(--lime); text-transform: uppercase; margin-bottom: 16px; }
+.toc a { display: block; font-size: 14px; color: var(--muted); text-decoration: none; padding: 6px 0 6px 14px; border-left: 1px solid var(--line); }
+.toc a:hover { color: var(--text); border-left-color: var(--lime); }
+.doc-body article { padding-bottom: 56px; margin-bottom: 56px; border-bottom: 1px solid var(--line); scroll-margin-top: 90px; }
+.doc-body article:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.doc-body h2 { font-size: 32px; font-weight: 200; letter-spacing: -0.3px; margin-bottom: 16px; }
+.doc-body h3 { font-size: 15px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin: 28px 0 12px; }
+.doc-body p { font-size: 16px; font-weight: 300; color: #C4C4C4; line-height: 1.85; margin-bottom: 14px; max-width: 760px; }
+.doc-body .list { margin: 18px 0 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.chips span { font-size: 14px; padding: 8px 16px; border-radius: 24px; background: var(--panel); border: 1px solid #333; color: var(--text); }
+
+/* REQUIREMENTS / CTA */
+.req { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+.req div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px 24px; font-size: 15.5px; font-weight: 300; color: #D0D0D0; line-height: 1.7; }
+.req b { display: block; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--lime); font-weight: 500; margin-bottom: 10px; }
+
+.cta { text-align: center; padding: 110px 60px; background: radial-gradient(ellipse at center, rgba(219,249,107,0.10), transparent 65%); }
+.cta h2 { font-size: 52px; font-weight: 200; letter-spacing: -1px; margin-bottom: 16px; }
+.cta p { font-size: 18px; font-weight: 300; color: #BDBDBD; max-width: 620px; margin: 0 auto 36px; line-height: 1.8; }
+
+.footer { border-top: 1px solid var(--line); padding: 28px 60px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.footer-copy { font-size: 12px; color: var(--dim); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { font-size: 12px; color: var(--dim); text-decoration: none; }
+.footer-links a:hover { color: var(--text); }
+
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .doc { grid-template-columns: 1fr; gap: 24px; }
+  .toc { position: static; display: none; }
+}
+@media (max-width: 768px) {
+  .nav { padding: 14px 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 60px 22px 24px; }
+  .hero h1 { font-size: 36px; }
+  .hero .lead { font-size: 17px; }
+  .wordmark-text { font-size: 34px; }
+  .shot { padding: 24px 14px 56px; }
+  .section, .doc { padding: 56px 22px; }
+  .sec-title { font-size: 28px; }
+  .grid, .list.cols2, .req { grid-template-columns: 1fr; }
+  .pads { gap: 6px; }
+  .pads span { font-size: 11px; padding: 4px 6px; border-radius: 7px; }
+  .doc-body h2 { font-size: 26px; }
+  .cta { padding: 72px 22px; }
+  .cta h2 { font-size: 34px; }
+  .footer { flex-direction: column; text-align: center; padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="/" aria-label="Fresh Fish Digital — home">
+    <img class="brand-logo" src="/ffd_logo_transparent_200X40.png" alt="Fresh Fish Digital">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#play">Made to play</a></li>
+    <li><a href="#minilab">MiniLab 3</a></li>
+    <li><a href="#guide">How it works</a></li>
+    <li><a href="#requirements">Requirements</a></li>
+  </ul>
+  <a class="btn btn-sm" href="#get">Get Drumfish</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wordmark" aria-hidden="true">
+    <div class="wave">
+      <span style="height:10px"></span><span style="height:22px"></span><span style="height:34px"></span><span style="height:40px"></span><span style="height:28px"></span><span style="height:36px"></span><span style="height:18px"></span><span style="height:26px"></span><span style="height:12px"></span>
+    </div>
+    <span class="wordmark-text">drum<b>fish</b></span>
+  </div>
+  <p class="eyebrow">Live looper for macOS</p>
+  <h1>A live looper you can <em>play</em>, not a studio you have to manage.</h1>
+  <p class="lead">Drumfish is for catching an idea, looping it, and stacking the next one. Eight tracks, scenes, and a song, on one screen. It is built for the Arturia MiniLab&nbsp;3 and for the instruments already on your Mac.</p>
+  <p class="lead2">Ableton Live and the other big studios can do almost anything. Drumfish does the part that is actually fun. There is no arrangement grid to learn and no mixer to rebuild before the first note. Open it, hit record, and the loop is already in time.</p>
+  <div class="hero-actions">
+    <a class="btn" href="#get">Get Drumfish</a>
+    <a class="btn btn-ghost" href="#guide">See how it works</a>
+  </div>
+  <p class="platform">macOS 14 or later · Arturia MiniLab 3 ready</p>
+</header>
+
+<section class="shot">
+  <figure>
+    <img src="drumfish_screen.jpg" alt="The Drumfish window: transport at the top, eight colored tracks in the middle, and the sound engine, MIDI in, control surface, and effects cards along the bottom." width="2000" height="1250">
+    <figcaption>Eight tracks, one transport, and everything you touch while a loop is running.</figcaption>
+  </figure>
+</section>
+
+<div class="stripe" aria-hidden="true"><span style="background:var(--t1)"></span><span style="background:var(--t2)"></span><span style="background:var(--t3)"></span><span style="background:var(--t4)"></span><span style="background:var(--t5)"></span><span style="background:var(--t6)"></span><span style="background:var(--t7)"></span><span style="background:var(--t8)"></span></div>
+
+<!-- MADE TO PLAY -->
+<section class="section" id="play">
+  <p class="sec-label">Made to play</p>
+  <h2 class="sec-title">Everything you need while the loop is running. Nothing you don't.</h2>
+  <div class="grid" style="margin-top:36px">
+    <div class="card" style="--c:var(--t1)"><h3>Simple on purpose</h3><p>One transport, eight tracks, and the controls you need while a loop is running.</p></div>
+    <div class="card" style="--c:var(--t3)"><h3>Fun from the first take</h3><p>Record a pattern, answer it, save the scene, and start the next one.</p></div>
+    <div class="card" style="--c:var(--t5)"><h3>The MiniLab 3 is the instrument</h3><p>Pads, knobs, and faders follow what is on screen. The mouse can stay where it is.</p></div>
+    <div class="card" style="--c:var(--t7)"><h3>Your sounds, on each track</h3><p>Analog Lab, another Audio Unit, a DAW, General MIDI, or a clip from the audio input.</p></div>
+  </div>
+</section>
+
+<!-- MINILAB -->
+<div class="band">
+<section class="section" id="minilab">
+  <p class="sec-label">The MiniLab 3</p>
+  <h2 class="sec-title">The hardware and the screen stay in the same order.</h2>
+  <p class="sec-desc">Drumfish is built around the Arturia MiniLab 3.</p>
+  <div class="pads" aria-hidden="true">
+    <span style="--c:var(--t1)">1</span><span style="--c:var(--t2)">2</span><span style="--c:var(--t3)">3</span><span style="--c:var(--t4)">4</span><span style="--c:var(--t5)">5</span><span style="--c:var(--t6)">6</span><span style="--c:var(--t7)">7</span><span style="--c:var(--t8)">8</span>
+  </div>
+  <ul class="list cols2">
+    <li style="--c:var(--t1)">The eight <b>pads</b> are the eight tracks, left to right, in the color of each track.</li>
+    <li style="--c:var(--t2)">The <b>knobs</b> are the track volumes.</li>
+    <li style="--c:var(--t3)">The <b>faders</b> are the effects. <kbd>Shift</kbd> moves those faders to the main mix.</li>
+    <li style="--c:var(--t4)"><kbd>Shift</kbd> and pads 5 to 8 are <b>stop, play, record, and tap tempo</b>.</li>
+    <li style="--c:var(--t5)"><b>Bank B</b> launches scenes. <kbd>Shift</kbd> and pad 2 switches the pad banks.</li>
+    <li style="--c:var(--t6)"><kbd>Shift</kbd> and pitch bend up <b>overdubs</b>. <kbd>Shift</kbd> and pitch bend down <b>starts the take over</b>.</li>
+    <li style="--c:var(--t7)"><kbd>Control</kbd>+<kbd>P</kbd> turns the pads from track buttons into <b>notes</b> for the selected instrument.</li>
+    <li style="--c:var(--t8)">Pad colors come back to the MiniLab, so <b>a glance at the controller</b> is enough to see which track is selected and which loops are playing.</li>
+  </ul>
+</section>
+</div>
+
+<!-- GUIDE -->
+<div class="doc" id="guide">
+  <aside class="toc">
+    <p>How it works</p>
+    <a href="#session">A session</a>
+    <a href="#tracks">Tracks</a>
+    <a href="#loops">Loops</a>
+    <a href="#sound">Sound on each track</a>
+    <a href="#scenes">Scenes</a>
+    <a href="#song">Song</a>
+    <a href="#effects">Effects and the mix</a>
+    <a href="#io">Inputs, outputs, and MIDI</a>
+    <a href="#record">Record the performance</a>
+    <a href="#export">Export the song</a>
+    <a href="#setfile">The set file</a>
+  </aside>
+
+  <div class="doc-body">
+    <article id="session">
+      <p class="sec-label">How a session works</p>
+      <h2>Eight tracks, one transport.</h2>
+      <p>A session has eight tracks. Each track holds up to eight loops. One transport sets the tempo, the time signature, quantize, count-in, and the main length in bars.</p>
+      <p>Play starts the transport. While it is running, the same button is Stop.</p>
+      <p>There are two views in the middle of the window:</p>
+      <ul class="list">
+        <li><b>Loops.</b> The eight tracks at full size. This is where you record, choose a sound, and build scenes.</li>
+        <li><b>Song.</b> The middle becomes the sequence. The tracks drop to a short strip underneath.</li>
+      </ul>
+      <p>Scenes sit in a column on the left, and that column starts collapsed. Along the bottom are four cards: the sound engine, MIDI in, the control surface, and effects.</p>
+    </article>
+
+    <article id="tracks">
+      <h2>Tracks</h2>
+      <p>Each track shows its name, color, loops, sound, level, volume, pan, and the mute, solo, record, and play buttons.</p>
+      <ul class="list">
+        <li style="--c:var(--t1)"><b>Volume</b> runs from silence to full. The MiniLab knob for that track follows it, and it takes effect only after the knob crosses the value already on screen.</li>
+        <li style="--c:var(--t2)"><b>Pan</b> places the track from left to right.</li>
+        <li style="--c:var(--t3)"><b>Mute</b> takes the track out of the output and leaves the loop in place.</li>
+        <li style="--c:var(--t4)"><b>Solo</b> leaves that track playing. A second solo adds to the first.</li>
+        <li style="--c:var(--t5)"><b>Record</b> starts or ends a take. An audio track waits for the next downbeat, then records one full cycle.</li>
+        <li style="--c:var(--t6)"><b>Play</b> brings the track in, or takes it out, on the next bar.</li>
+      </ul>
+      <p>Click a track to select it. The selected track is the one the keyboard plays. Double-click to record. Hold for one second to undo. Drag tracks to change their order. The MiniLab pads follow the order on screen.</p>
+      <p>A double-click on the track name opens <b>Clean track</b>. That empties the loops, restores the default volume, and clears the sound, mute, solo, and effects. The color and the pan stay.</p>
+    </article>
+
+    <article id="loops">
+      <h2>Loops</h2>
+      <p>Each track holds up to eight loops. A loop can follow the session length, use a shorter length, or use <b>Auto</b>, measured from the last take.</p>
+      <p>A take can be <b>Overdub</b>, played on top of what is already there, or <b>New</b>, which starts a fresh clip. If a loop is already playing and you record a new clip, Drumfish waits for the end of the current loop. The new slot blinks until the take begins, and the old loop keeps playing until then.</p>
+      <p><b>Quantize</b> pulls notes onto the grid. <b>Count-in</b> clicks for one or two bars before the take, and those clicks are not recorded.</p>
+      <p>The bars of a loop show as small squares. Past eight bars, the count becomes a number. While the transport runs, the bar that is sounding lights up.</p>
+      <h3>Editing a loop</h3>
+      <p>A recorded loop can be opened for editing. Audio editing moves the start and the end, or slides the clip a little earlier or later. MIDI editing moves notes in time and pitch, and stretches them from either end. Play in the editor loops only that clip. Save keeps the edit. Cancel leaves the loop as it was.</p>
+    </article>
+
+    <article id="sound">
+      <h2>Sound on each track</h2>
+      <p>The sound belongs to the track, not to the whole session.</p>
+      <ul class="list">
+        <li style="--c:var(--dim)"><b>None.</b> Nothing is loaded. This is the starting choice.</li>
+        <li style="--c:var(--t1)"><b>Instruments.</b> Any Music Device Audio Unit installed on the Mac. Analog Lab is one of them, with one instance on each track. The Analog Lab window opens from Choose in Lab.</li>
+        <li style="--c:var(--t3)"><b>General MIDI.</b> The built-in sampler, with its list of sounds.</li>
+        <li style="--c:var(--t4)"><b>A DAW.</b> The track sends MIDI to an audio app that is already installed. That app stays in its own window.</li>
+        <li style="--c:var(--t6)"><b>IAC / Any MIDI.</b> A CoreMIDI output, preferring the IAC bus, with no plugin hosted inside Drumfish.</li>
+        <li style="--c:var(--t8)"><b>Audio.</b> Record and play a clip from the input chosen next to Audio Out. macOS asks for microphone access the first time a clip is recorded.</li>
+      </ul>
+      <p>Analog Lab does not open by itself when Drumfish starts.</p>
+    </article>
+
+    <article id="scenes">
+      <h2>Scenes</h2>
+      <p>A scene is a set of loops: which loop plays on each track. A track can stay empty in that scene.</p>
+      <p>Build a scene in the Scenes column. Add a scene, click the loop on each track, and save. Scenes can be renamed, reordered, and deleted.</p>
+      <p>Launching a scene waits for the end of the scene that is playing. The change lands on the bar. While the scenes column is open, keys <kbd>1</kbd> to <kbd>9</kbd> launch the first nine scenes. On the MiniLab 3, bank B does the same for scenes 1 to 8.</p>
+    </article>
+
+    <article id="song">
+      <h2>Song</h2>
+      <p>A song is the scenes in order. The same scene can appear more than once. Renaming a scene updates every step that uses it.</p>
+      <p>Each step shows the scene name, the track colors, the bar count, and a repeat from 1 to 32. That repeat belongs to that step only.</p>
+      <p>In Song view, Play runs the sequence from the first step to the last, then stops. Only the step that is sounding is outlined. The tracks stay underneath, so volume, pan, mute, solo, and effects can still be changed while the song plays.</p>
+    </article>
+
+    <article id="effects">
+      <h2>Effects and the mix</h2>
+      <p>Each track, and the main mix, has the same six effects:</p>
+      <div class="chips"><span>Reverb</span><span>Delay, free or locked to the tempo</span><span>Drive</span><span>Filter</span><span>Chorus</span><span>Three-band EQ</span></div>
+      <p>The effects card lists them. A click opens the controls for that effect. Faders 1 to 4 move reverb, delay, drive, and filter. With Shift held, the same faders move the main effects.</p>
+      <p>The master volume is global. Each track has its own meter. While a track is recording audio, its meter shows the input. The metronome has its own volume and output, and it can follow the main output. It does not click during the short lead-in before the first beat.</p>
+    </article>
+
+    <article id="io">
+      <h2>Inputs, outputs, and MIDI</h2>
+      <ul class="list">
+        <li><b>Audio Out.</b> The CoreAudio output for the session. The click and Analog Lab use this device.</li>
+        <li><b>Audio In.</b> The input for audio clips, mono or stereo, on the same line as the output.</li>
+        <li><b>MIDI In.</b> The keyboard or controller. With a MiniLab 3, the pads can select tracks or play the selected instrument.</li>
+        <li><b>MIDI Out.</b> One output for an external synth on a track.</li>
+        <li><b>Control surface.</b> One surface at a time. A Mackie-style mixer, such as the SMC, follows mute, solo, record, and play for the eight tracks.</li>
+      </ul>
+      <p><b>Pad Config</b> sets the note of each pad on the selected track. Pad maps are global and can be saved as a profile.</p>
+      <h3>The Mac keyboard</h3>
+      <p>The Mac keyboard plays notes too: <kbd>Z</kbd> <kbd>X</kbd> <kbd>C</kbd> <kbd>V</kbd> <kbd>B</kbd> <kbd>N</kbd> <kbd>M</kbd> for the white keys, and <kbd>S</kbd> <kbd>D</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> for the black keys. <kbd>Space</kbd> starts and stops. <kbd>Control</kbd>+<kbd>M</kbd> turns the metronome on and off. <kbd>Control</kbd>+<kbd>R</kbd> records the selected track.</p>
+    </article>
+
+    <article id="record">
+      <h2>Record the performance</h2>
+      <p>Record performance arms, then records the output mix from Play until Stop. The file can be saved as WAV or MP3.</p>
+    </article>
+
+    <article id="export">
+      <h2>Export the song</h2>
+      <p>In Song view, Export writes the sequence.</p>
+      <ul class="list">
+        <li><b>One mix.</b> One stereo WAV of the whole song, with pan, main effects, and master volume.</li>
+        <li><b>One per track.</b> One WAV for each track, saved in a folder you choose.</li>
+        <li><b>Include effects.</b> Track effects are printed into the file. Without this, the audio is dry.</li>
+        <li><b>Selected volume or 0 dB.</b> Use the faders, or print every fader at unity.</li>
+      </ul>
+      <p>Mute and solo apply to both level choices. A loop that has no audio yet is left out, and Drumfish says which one.</p>
+    </article>
+
+    <article id="setfile">
+      <h2>The set file</h2>
+      <p>A set is a <code>.drumfish</code> file. It keeps the tracks, loops, scenes, song order, effects, and sound choices. New, Open, Open Recent, Save, and Save As are in the File menu.</p>
+      <p>Master volume and pad profiles stay in the app preferences, outside the set.</p>
+    </article>
+  </div>
+</div>
+
+<!-- REQUIREMENTS -->
+<div class="band">
+<section class="section" id="requirements">
+  <p class="sec-label">What you need</p>
+  <h2 class="sec-title">A Mac, a MiniLab, and the sounds you already have.</h2>
+  <div class="req">
+    <div><b>Mac</b>A Mac with macOS 14 or later.</div>
+    <div><b>Controller</b>An Arturia MiniLab 3, if you want the pads, knobs, and faders.</div>
+    <div><b>Sounds</b>The Audio Units and DAWs you want to play, already installed.</div>
+  </div>
+</section>
+</div>
+
+<!-- CTA -->
+<section class="cta" id="get">
+  <p class="eyebrow">Get Drumfish</p>
+  <h2>Plug in. Open a session. Play.</h2>
+  <p>Drumfish is a macOS app from Fresh Fish Digital. Plug in a MiniLab 3, open a session, and play the first loop.</p>
+  <a class="btn" href="mailto:adm@freshfishdigital.com?subject=Drumfish">Get Drumfish</a>
+</section>
+
+<footer class="footer">
+  <span class="footer-copy">© 2026 Fresh Fish Digital · <a href="mailto:adm@freshfishdigital.com" style="text-decoration:none">adm@freshfishdigital.com</a></span>
+  <div class="footer-links">
+    <a href="/">Fresh Fish Digital</a>
+    <a href="/privacidade.html">Privacy</a>
+    <a href="/termos.html">Terms</a>
+  </div>
+</footer>
+
+</body>
+</html>
